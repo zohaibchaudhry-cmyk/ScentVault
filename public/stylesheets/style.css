@@ -1,0 +1,51 @@
+/* Custom ScentVault styling */
+
+body {
+    background-color: #f5f0e8;
+    color: #252525;
+    font-family: Georgia, serif;
+}
+
+.navbar {
+    background-color: #171717 !important;
+    padding: 18px;
+}
+
+.navbar-brand {
+    color: #d4af77 !important;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.nav-link {
+    color: #ffffff !important;
+}
+
+.nav-link:hover {
+    color: #d4af77 !important;
+}
+
+h1, h2 {
+    color: #302820;
+    letter-spacing: 2px;
+}
+
+.btn-dark {
+    background-color: #252525;
+    border-radius: 4px;
+}
+
+.btn-dark:hover {
+    background-color: #8b714c;
+}
+
+.card {
+    background-color: #fffdf8;
+    border: 1px solid #d9c8af;
+    border-radius: 8px;
+}
+
+footer {
+    background-color: #171717 !important;
+    color: #d4af77 !important;
+}

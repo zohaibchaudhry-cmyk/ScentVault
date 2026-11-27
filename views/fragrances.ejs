@@ -1,0 +1,51 @@
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<div class="container py-5">
+
+    <h1>Fragrance Collection</h1>
+    <p>Explore and manage your personal fragrance collection.</p>
+
+    <a href="/fragrances/add" class="btn btn-dark mb-4">
+        + Add Fragrance
+    </a>
+
+    <div class="row">
+
+        <% fragrances.forEach(function(fragrance) { %>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+
+                        <h3><%= fragrance.name %></h3>
+                        <h5 class="text-muted"><%= fragrance.brand %></h5>
+                        <hr>
+
+                        <p>Concentration: <%= fragrance.concentration %></p>
+                        <p>Size: <%= fragrance.size %> mL</p>
+                        <p>Price: $<%= fragrance.price %></p>
+                        <p>Season: <%= fragrance.season %></p>
+                        <p>Rating: <%= fragrance.rating %>/10</p>
+
+                        <a href="/fragrances/edit/<%= fragrance._id %>" class="btn btn-dark">
+                            Edit
+                        </a>
+
+                        <form action="/fragrances/delete/<%= fragrance._id %>" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to delete this fragrance?')">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        <% }); %>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer.ejs') %>
