@@ -3,26 +3,36 @@
 
 <div class="container text-center py-5 mt-5">
 
-    <p class="text-uppercase text-muted">Discover. Collect. Remember.</p>
+    <p class="text-uppercase text-muted">
+        Discover. Collect. Remember.
+    </p>
 
     <h1 class="display-2">ScentVault</h1>
 
-    <p class="lead">
-        Every fragrance tells a story.
-    </p>
+    <p class="lead">Every fragrance tells a story.</p>
 
     <p>
-        Organize your personal fragrance collection,
-        discover your favourites and keep track of every scent.
+        Organize your personal fragrance collection
+        and discover your favourites.
     </p>
 
     <a href="/fragrances" class="btn btn-dark btn-lg m-2">
         View Collection
     </a>
 
-    <a href="/fragrances/add" class="btn btn-outline-dark btn-lg m-2">
-        Add Fragrance
-    </a>
+    <% if (user) { %>
+
+        <a href="/fragrances/add" class="btn btn-outline-dark btn-lg m-2">
+            Add Fragrance
+        </a>
+
+    <% } else { %>
+
+        <a href="/login" class="btn btn-outline-dark btn-lg m-2">
+            Sign In
+        </a>
+
+    <% } %>
 
 </div>
 

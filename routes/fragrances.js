@@ -2,7 +2,15 @@ var express = require('express');
 var router = express.Router();
 var Fragrance = require('../models/fragrance');
 
-// Display all fragrances
+// Check if the user is authenticated
+function requireAuth(req, res, next) {
+    if (req.isAuthenticated()) {
+        return next();
+    }
+    res.redirect('/login');
+}
+
+// Read - available to everyone
 router.get('/', async function(req, res, next) {
     try {
         const fragrances = await Fragrance.find();
@@ -14,13 +22,14 @@ router.get('/', async function(req, res, next) {
         next(err);
     }
 });
-// Display the add fragrance form
-router.get('/add', function(req, res) {
+
+// Display add fragrance form
+router.get('/add', requireAuth, function(req, res) {
     res.render('add', { title: 'Add Fragrance' });
 });
 
-// Save a new fragrance to MongoDB
-router.post('/add', async function(req, res, next) {
+// Create a fragrance
+router.post('/add', requireAuth, async function(req, res, next) {
     try {
         await Fragrance.create(req.body);
         res.redirect('/fragrances');
@@ -28,8 +37,9 @@ router.post('/add', async function(req, res, next) {
         next(err);
     }
 });
-// Display the edit fragrance form
-router.get('/edit/:id', async function(req, res, next) {
+
+// Display edit fragrance form
+router.get('/edit/:id', requireAuth, async function(req, res, next) {
     try {
         const fragrance = await Fragrance.findById(req.params.id);
         res.render('edit', {
@@ -41,8 +51,8 @@ router.get('/edit/:id', async function(req, res, next) {
     }
 });
 
-// Update the fragrance in MongoDB
-router.post('/edit/:id', async function(req, res, next) {
+// Update a fragrance
+router.post('/edit/:id', requireAuth, async function(req, res, next) {
     try {
         await Fragrance.findByIdAndUpdate(req.params.id, req.body);
         res.redirect('/fragrances');
@@ -50,8 +60,9 @@ router.post('/edit/:id', async function(req, res, next) {
         next(err);
     }
 });
-// Delete a fragrance from MongoDB
-router.post('/delete/:id', async function(req, res, next) {
+
+// Delete a fragrance
+router.post('/delete/:id', requireAuth, async function(req, res, next) {
     try {
         await Fragrance.findByIdAndDelete(req.params.id);
         res.redirect('/fragrances');
@@ -59,4 +70,5 @@ router.post('/delete/:id', async function(req, res, next) {
         next(err);
     }
 });
+
 module.exports = router;

@@ -1,0 +1,30 @@
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<div class="container py-5" style="max-width: 500px;">
+
+    <div class="card p-5 shadow-sm text-center">
+
+        <h1>Welcome to ScentVault</h1>
+
+        <p class="text-muted mb-4">
+            Sign in to manage your fragrance collection.
+        </p>
+
+        <a href="/auth/google" class="btn btn-outline-dark mb-3">
+            Sign in with Google
+        </a>
+
+        <a href="/auth/github" class="btn btn-dark mb-3">
+            Sign in with GitHub
+        </a>
+
+        <a href="/fragrances" class="text-muted">
+            Continue as Guest
+        </a>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer.ejs') %>

@@ -5,5 +5,12 @@ var router = express.Router();
 router.get('/', function(req, res, next) {
   res.render('index', { title: 'Express' });
 });
+// Display the login page
+router.get('/login', function(req, res) {
+    if (req.isAuthenticated()) {
+        return res.redirect('/fragrances');
+    }
 
+    res.render('login', { title: 'Login' });
+});
 module.exports = router;

@@ -4,11 +4,21 @@
 <div class="container py-5">
 
     <h1>Fragrance Collection</h1>
-    <p>Explore and manage your personal fragrance collection.</p>
+    <p>Explore our personal fragrance collection.</p>
 
-    <a href="/fragrances/add" class="btn btn-dark mb-4">
-        + Add Fragrance
-    </a>
+    <% if (user) { %>
+
+        <a href="/fragrances/add" class="btn btn-dark mb-4">
+            + Add Fragrance
+        </a>
+
+    <% } else { %>
+
+        <p class="alert alert-light">
+            <a href="/login">Login</a> to add, edit or delete fragrances.
+        </p>
+
+    <% } %>
 
     <div class="row">
 
@@ -28,15 +38,19 @@
                         <p>Season: <%= fragrance.season %></p>
                         <p>Rating: <%= fragrance.rating %>/10</p>
 
-                        <a href="/fragrances/edit/<%= fragrance._id %>" class="btn btn-dark">
-                            Edit
-                        </a>
+                        <% if (user) { %>
 
-                        <form action="/fragrances/delete/<%= fragrance._id %>" method="POST" class="d-inline">
-                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to delete this fragrance?')">
-                                Delete
-                            </button>
-                        </form>
+                            <a href="/fragrances/edit/<%= fragrance._id %>" class="btn btn-dark">
+                                Edit
+                            </a>
+
+                            <form action="/fragrances/delete/<%= fragrance._id %>" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to delete this fragrance?')">
+                                    Delete
+                                </button>
+                            </form>
+
+                        <% } %>
 
                     </div>
                 </div>
